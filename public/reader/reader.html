@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đọc truyện - Sạp truyện mèo Kem</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <script>
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+        }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="icon" type="image/png" href="../images/logo.png" />
+    <link rel="stylesheet" href="../css/styles.css"> 
+    <link rel="stylesheet" href="../css/reader.css"> 
+</head>
+
+<body class="bg-slate-50 custom-reader-bg dark:bg-slate-900 text-slate-800 dark:text-slate-200 transition-colors duration-300">
+
+    <div id="shared-container"></div>
+
+    <aside id="chapter-sidebar" class="fixed top-0 left-0 w-72 h-full bg-white dark:bg-slate-800 shadow-lg z-50 transform -translate-x-full transition-transform duration-300 ease-in-out">
+       <div class="p-4 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center">
+           <h3 class="font-bold text-lg">Danh sách chương</h3>
+           <button id="close-sidebar-btn" class="text-2xl text-slate-500 hover:text-pink-500">&times;</button>
+       </div>
+       <div id="sidebar-chapter-list" class="p-2 h-[calc(100%-60px)] overflow-y-auto">
+           </div>
+    </aside>
+    <div id="sidebar-overlay" class="hidden fixed inset-0 bg-black/50 z-40"></div>
+   
+    <main class="container mx-auto px-4 py-8">
+       <div class="max-w-4xl mx-auto bg-white dark:bg-slate-800 rounded-xl shadow-lg p-4 sm:p-6 md:p-8 reader-card">
+           <div class="reader-nav-container mb-6">
+               <nav class="breadcrumb text-sm text-slate-500 dark:text-slate-400 mb-4">
+                   <a href="../index.html" class="hover:text-pink-500">Nhà</a>
+                   <span>/</span>
+                   <a id="story-title-link-breadcrumb" href="#" class="hover:text-pink-500">Tên truyện...</a>
+                   <span>/</span>
+                   <span id="chapter-title-breadcrumb">Chương...</span>
+               </nav>
+           
+               <div class="nav-buttons">
+                   <button id="open-sidebar-btn" class="nav-btn chapter-selector">
+                       <span id="current-chapter-display">Chương 1</span>
+                       <i class="fas fa-list-ul ml-2"></i>
+                   </button>
+           
+                   <div class="nav-button-group">
+                       <a id="prev-chapter-btn-top" href="#" class="nav-btn prev-btn">
+                           <i class="fas fa-chevron-left mr-2"></i>
+                           <span>Chương trước</span>
+                       </a>
+                       <a id="next-chapter-btn-top" href="#" class="nav-btn next-btn">
+                           <span>Chương sau</span>
+                           <i class="fas fa-chevron-right ml-2"></i>
+                       </a>
+                   </div>
+               </div>
+           </div>
+           <div id="chapter-content" class="prose dark:prose-invert max-w-none text-lg leading-relaxed">
+               <p>Đang tải nội dung chương, vui lòng chờ...</p>
+           </div>
+   
+           <div class="mt-8 text-right font-semibold italic text-slate-600 dark:text-slate-400">
+               -- <span id="author-name">Tác giả</span> --
+           </div>
+           
+           <div class="flex items-center justify-center gap-4 mt-6 pt-6 border-t border-slate-200 dark:border-slate-700">
+               <a id="prev-chapter-btn-bottom" href="#" class="nav-btn font-bold"><i class="fas fa-chevron-left mr-2"></i> Chương trước</a>
+               <a id="next-chapter-btn-bottom" href="#" class="nav-btn font-bold">Chương sau <i class="fas fa-chevron-right ml-2"></i></a>
+           </div>
+       </div>
+   
+       <div class="max-w-4xl mx-auto bg-white dark:bg-slate-800 rounded-xl shadow-lg p-4 sm:p-6 md:p-8 mt-8">
+           <h2 class="flex items-center text-xl font-bold mb-4 border-b border-slate-200 dark:border-slate-700 pb-3 text-slate-900 dark:text-white">
+               <i class="fas fa-comments text-blue-500 mr-3"></i> Bình luận
+           </h2>
+           <div id="login-to-comment" class="hidden text-center p-4 border-2 border-dashed rounded-lg">
+               <p>Vui lòng <a href="#" id="login-from-comment-btn" class="font-bold text-pink-500 dark:text-pink-400">đăng nhập</a> để tham gia bình luận.</p>
+           </div>
+           <div id="comment-box" class="hidden">
+              <textarea id="comment-textarea" class="w-full p-3 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500" rows="4" placeholder="Hãy trở thành người đầu tiên bình luận..."></textarea>
+              <button id="submit-comment-btn" class="mt-3 bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-5 rounded-lg transition-colors">Gửi bình luận</button>
+            </div>
+   
+            <div id="comment-list-container" class="mt-8 space-y-6"></div>
+       </div>
+   
+       <div class="max-w-4xl mx-auto mt-8">
+           <h2 class="text-xl font-bold mb-4 text-slate-900 dark:text-white">
+               <i class="fas fa-swatchbook text-purple-500 mr-2"></i> Truyện Cùng Thể Loại
+           </h2>
+           <div id="related-stories-container" class="related-stories-scrollbar flex gap-4 overflow-x-auto pb-4">
+              </div>
+       </div>
+    </main>
+
+    <div id="reader-settings-panel" class="hidden fixed bottom-20 right-5 z-50 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-xl shadow-2xl p-4 w-64 border border-slate-200 dark:border-slate-700 transition-all duration-300">
+        <div class="mb-4">
+            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">Màu nền đọc</label>
+            <div class="flex justify-around items-center">
+                <button class="theme-swatch" data-theme="default" style="background-color: #f0efee; border: 1px solid #dcdbdb;">
+                    <i class="fas fa-check text-slate-800"></i>
+                </button>
+                <button class="theme-swatch" data-theme="sepia" style="background-color: #f4f0e9;">
+                    <i class="fas fa-check text-slate-800"></i>
+                </button>
+                <button class="theme-swatch" data-theme="green" style="background-color: #e9f3e9;">
+                    <i class="fas fa-check text-slate-800"></i>
+                </button>
+                <button class="theme-swatch" data-theme="blue" style="background-color: #e8f0f4;">
+                    <i class="fas fa-check text-slate-800"></i>
+                </button>
+            </div>
+        </div>
+        <div>
+            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Kích thước chữ</label>
+            <div class="flex items-center justify-between bg-slate-100 dark:bg-slate-700/50 rounded-lg p-1">
+                <button id="font-decrease-btn" class="font-control-btn text-lg">A-</button>
+                <span id="font-size-display" class="w-12 text-center font-bold text-slate-800 dark:text-slate-200">18</span>
+                <button id="font-increase-btn" class="font-control-btn text-lg">A+</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../config.js"></script>
+    <script src="../js/shared.js"></script>
+    <script src="../js/reader.js"></script>
+
+</body>
+</html>

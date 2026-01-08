@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sạp truyện mèo Kem</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    }
+  </script>
+  <script>
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  </script>
+
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/png" href="images/logo.png" />
+</head>
+
+<body class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 transition-colors duration-300">
+
+  <div id="shared-container"></div>
+
+  <div id="toast-container" class="fixed top-5 right-5 z-[100] space-y-3"></div>
+
+  <main class="container mx-auto px-4 py-8">
+    <section class="mb-12">
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6">
+            <h2 class="text-2xl font-bold mb-4 border-b border-slate-200 dark:border-slate-700 pb-3 text-slate-900 dark:text-white">
+              <i class="fas fa-star text-yellow-400"></i> Đề Cử
+            </h2>
+            <div class="relative pt-4">
+              <div id="recommended-carousel" class="swiper-container rounded-lg overflow-hidden">
+                <div class="swiper-wrapper" id="recommended-list"></div>
+              </div>
+              <div class="swiper-button-prev recommended-prev"></div>
+              <div class="swiper-button-next recommended-next"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div class="lg:col-span-3">
+            <section id="new-stories-section">
+              <h2 class="text-2xl font-bold mb-4 text-slate-900 dark:text-white"><i class="fas fa-bolt text-green-500"></i> Truyện Mới Cập Nhật</h2>
+              <div id="new-stories-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 md:gap-6"></div>
+              <div id="pagination-controls" class="flex justify-center items-center mt-8 space-x-1 md:space-x-2"></div>
+            </section>
+        </div>
+
+        <aside class="lg:col-span-1">
+            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6 sticky top-24">
+                <h2 class="text-xl font-bold mb-4 border-b border-slate-200 dark:border-slate-700 pb-3 text-slate-900 dark:text-white">
+                   <i class="fas fa-fire text-red-500 mr-2"></i> Top Tuần
+                </h2>
+                <div id="top-weekly-sidebar" class="space-y-4">
+                    </div>
+            </div>
+        </aside>
+    </div>
+</main>
+
+  <footer class="bg-slate-800 dark:bg-black text-slate-300 dark:text-slate-400 mt-12"></footer>
+
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+  <script src="config.js"></script> 
+  <script src="js/shared.js"></script>   
+  <script src="js/script.js"></script>
+
+</body>
+</html>

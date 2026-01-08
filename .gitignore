@@ -1,0 +1,19 @@
+# Dependencies
+/node_modules
+
+# Environment Variables
+.env
+package-lock.json
+# Session Files
+/sessions/
+
+# User Uploads
+/public/uploads/
+
+# IDE specific
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db

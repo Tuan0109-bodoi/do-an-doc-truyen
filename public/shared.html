@@ -1,0 +1,666 @@
+<header class="bg-white dark:bg-slate-800 shadow-md sticky top-0 z-40">
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-800 p-4 space-y-4 fixed top-[69px] left-0 right-0 z-30 shadow-lg border-t border-slate-200 dark:border-slate-700">
+        <div class="relative">
+            <input id="mobile-search-input" type="search" placeholder="Tìm kiếm tên truyện..." class="w-full bg-slate-100 dark:bg-slate-700 border-2 border-transparent focus:border-pink-500 rounded-full py-2 px-5 focus:outline-none transition dark:text-slate-200">
+            <div class="absolute inset-y-0 right-0 flex items-center pr-4"><i class="fas fa-search text-slate-400"></i></div>
+            <div id="mobile-search-results" class="hidden absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-800 rounded-lg shadow-xl overflow-hidden z-10"></div>
+        </div>
+        <nav class="flex flex-col space-y-2">
+            <a href="#" id="mobile-genre-nav-link" class="text-slate-600 dark:text-slate-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700">Thể loại</a>
+            <a href="#" id="mobile-favorites-nav-link" class="text-slate-600 dark:text-slate-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700">Yêu thích</a>
+            <a href="#" id="mobile-history-nav-link" class="text-slate-600 dark:text-slate-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700">Đã đọc</a>
+        </nav>
+        <div id="mobile-guest-actions" class="hidden pt-4 border-t border-slate-200 dark:border-slate-700 space-y-2">
+            <a href="#" id="mobile-login-btn" class="block w-full text-center bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 font-bold py-2 px-4 rounded-lg transition-colors">Đăng nhập</a>
+            <a href="#" id="mobile-register-btn" class="block w-full text-center bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Đăng ký</a>
+        </div>
+    </div>
+
+  <div class="container mx-auto px-4">
+    <div class="flex justify-between items-center py-3">
+      <div class="flex items-center space-x-8">
+        <a href="/index.html" class="flex items-center space-x-3">
+          <img src="/images/logo.png" alt="MèoKem Logo" class="h-10 w-auto">
+          <span class="font-bold text-xl text-slate-800 dark:text-slate-200">MèoKem</span>
+        </a>
+        <nav class="hidden md:flex items-center space-x-6">
+          <a href="#" id="genre-nav-link" class="text-slate-600 dark:text-slate-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium">Thể loại</a>
+          <a href="#" id="favorites-nav-link" class="text-slate-600 dark:text-slate-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium">Yêu thích</a>
+          <a href="#" id="history-nav-link" class="text-slate-600 dark:text-slate-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium">Đã đọc</a>
+        </nav>
+      </div>
+      <div class="hidden lg:block w-full max-w-md relative">
+        <input id="search-input" type="search" placeholder="Tìm kiếm tên truyện, thể loại..." class="w-full bg-slate-100 dark:bg-slate-700 border-2 border-transparent focus:border-pink-500 rounded-full py-2 px-5 focus:outline-none transition dark:text-slate-200">
+        <div class="absolute inset-y-0 right-0 flex items-center pr-4"><i class="fas fa-search text-slate-400"></i></div>
+        <div id="search-results" class="hidden absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-800 rounded-lg shadow-xl overflow-hidden z-10"></div>
+      </div>
+      <div class="flex items-center space-x-3">
+          <div id="guest-view" class="items-center space-x-3">
+                <a href="#" id="login-btn" class="text-slate-600 dark:text-slate-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium">Đăng nhập</a>
+                <a href="#" id="register-btn" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded-full transition-colors">Đăng ký</a>
+            </div>
+          <div id="user-view" class="relative">
+              <button id="user-menu-button" class="flex items-center space-x-3 bg-slate-100 dark:bg-slate-700/50 hover:bg-slate-200 dark:hover:bg-slate-700 p-1.5 rounded-full transition-colors">
+                  <img id="user-avatar" src="/images/default_avt.png" alt="User Avatar" class="w-8 h-8 rounded-full object-cover">
+                  <div class="hidden md:flex items-center space-x-3 pr-2">
+                     <span id="user-display-name" class="font-bold text-sm">User Name</span>
+                     <span id="user-vip-status" class="text-sm"></span>
+                     <span id="user-coins" class="text-sm font-semibold"></span>
+                  </div>
+              </button>
+              <div id="user-dropdown-menu" class="hidden absolute right-0 mt-2 w-48 bg-white dark:bg-slate-800 rounded-md shadow-xl py-1 z-50">
+                    <a href="#" id="add-story-btn" class="hidden block px-4 py-2 text-sm font-bold text-pink-500 dark:text-pink-400 hover:bg-slate-100 dark:hover:bg-slate-700">
+                        <i class="fas fa-plus-circle mr-2"></i>Thêm truyện
+                    </a>
+                    <a href="/translate" id="translate-nav-link" class="hidden block px-4 py-2 text-sm font-bold text-purple-500 dark:text-purple-400 hover:bg-slate-100 dark:hover:bg-slate-700">
+                        <i class="fas fa-language mr-2"></i>Tool dịch
+                    </a>
+                    <a href="#" id="user-info-btn" class="block px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700">Thông tin</a>
+                    <a href="#" id="recharge-nav-link" class="block px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700">Nạp Coin</a>
+                    <div class="border-t border-slate-100 dark:border-slate-700 my-1"></div>
+                    <a href="#" id="logout-btn" class="block px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700">Đăng xuất</a>
+                </div>
+          </div>
+          <button id="mobile-menu-button" class="md:hidden text-2xl text-slate-600 dark:text-slate-300">
+                <i class="fas fa-bars"></i>
+            </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="toast-container" class="fixed top-5 right-5 z-[100] space-y-3"></div>
+
+<div id="floating-action-container" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-3">
+  <button id="theme-toggle-btn" class="w-12 h-12 bg-slate-700 dark:bg-yellow-400 text-white dark:text-slate-800 rounded-full shadow-lg flex items-center justify-center text-xl hover:bg-slate-800 dark:hover:bg-yellow-500 transition-all duration-300">
+    <i id="theme-toggle-icon" class="fas fa-moon"></i>
+  </button>
+  <button id="scroll-to-top-btn" class="hidden w-12 h-12 bg-pink-500 text-white rounded-full shadow-lg flex items-center justify-center text-xl hover:bg-pink-600 transition-opacity duration-300">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+</div>
+
+<div id="login-modal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-75 z-50 flex justify-center items-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-lg shadow-xl w-full max-w-md p-6 md:p-8 relative">
+      <button id="close-login-modal-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+        <i class="fas fa-times fa-lg"></i>
+      </button>
+      <h2 class="text-2xl font-bold text-center text-slate-900 dark:text-white mb-6">Đăng Nhập</h2>
+      <form class="space-y-4">
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-3"><i class="fas fa-user text-slate-400"></i></span>
+          <input type="text" name="username" placeholder="Tài khoản" class="w-full pl-10 pr-4 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500" required>
+        </div>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-3"><i class="fas fa-lock text-slate-400"></i></span>
+          <input data-password-input type="password" name="password" placeholder="Mật khẩu" class="w-full pl-10 pr-10 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500" required>
+          <button type="button" data-toggle-password class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+        <button type="submit" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Đăng Nhập</button>
+      </form>
+      <div class="mt-5 text-sm flex justify-between items-center">
+        <a href="#" class="font-medium text-pink-500 hover:text-pink-400 dark:text-pink-400">Quên mật khẩu?</a>
+        <span class="text-slate-600 dark:text-slate-400">Chưa có tài khoản? <a href="#" id="show-register-modal-link" class="font-medium text-pink-500 hover:text-pink-400 dark:text-pink-400">Đăng ký</a></span>
+      </div>
+    </div>
+</div>
+
+<div id="register-modal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-75 z-50 flex justify-center items-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-lg shadow-xl w-full max-w-md p-6 md:p-8 relative">
+      <button id="close-modal-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+        <i class="fas fa-times fa-lg"></i>
+      </button>
+      <h2 class="text-2xl font-bold text-center text-slate-900 dark:text-white mb-6">Đăng Ký Tài Khoản</h2>
+      <form class="space-y-4">
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-3"><i class="fas fa-user text-slate-400"></i></span>
+          <input type="text" name="username" placeholder="Tài khoản" class="w-full pl-10 pr-4 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500" required>
+        </div>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-3"><i class="fas fa-id-card text-slate-400"></i></span>
+          <input type="text" name="display_name" placeholder="Tên người dùng" class="w-full pl-10 pr-4 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500" required>
+        </div>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-3"><i class="fas fa-lock text-slate-400"></i></span>
+          <input data-password-input type="password" name="password" placeholder="Mật khẩu" class="w-full pl-10 pr-10 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500" required>
+          <button type="button" data-toggle-password class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-3"><i class="fas fa-lock text-slate-400"></i></span>
+          <input data-password-input type="password" name="confirm_password" placeholder="Nhập lại mật khẩu" class="w-full pl-10 pr-10 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500" required>
+          <button type="button" data-toggle-password class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-3"><i class="fas fa-envelope text-slate-400"></i></span>
+          <input type="email" name="email" placeholder="Gmail" class="w-full pl-10 pr-4 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500" required>
+        </div>
+        <button type="submit" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Đăng Ký</button>
+      </form>
+    </div>
+</div>
+
+<div id="user-info-modal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-75 z-50 flex justify-center items-center p-4 transition-opacity duration-300">
+    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-xl w-full max-w-lg p-6 md:p-8 relative transform transition-all duration-300 scale-95">
+        <button id="close-user-info-modal-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            <i class="fas fa-times fa-lg"></i>
+        </button>
+        <div class="flex flex-col items-center text-center pb-6 border-b border-slate-200 dark:border-slate-700">
+            <div class="relative">
+                <img id="modal-user-avatar" src="/images/default_avt.png" alt="User Avatar" class="w-24 h-24 rounded-full object-cover border-4 border-slate-200 dark:border-slate-600">
+            </div>
+            <h3 id="modal-user-name" class="text-2xl font-bold mt-3 text-slate-900 dark:text-white">User Name</h3>
+            <div class="flex items-center gap-4 mt-2 text-sm text-slate-500 dark:text-slate-400">
+              <span>Level: <span id="modal-user-level" class="font-semibold">1</span></span>
+              <span id="modal-user-vip-status" class="font-semibold text-yellow-500"></span>
+              <span class="font-semibold text-amber-500 flex items-center gap-1">
+                  <i class="fas fa-coins"></i> <span id="modal-user-coins">0</span>
+              </span>
+          </div>
+        </div>
+        <div class="py-6 space-y-4">
+            <div>
+                <label for="modal-display-name-input" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Đổi tên người dùng</label>
+                <input type="text" id="modal-display-name-input" class="mt-1 w-full pl-3 pr-3 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500">
+            </div>
+             <div>
+                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Gmail</label>
+                <input type="email" id="modal-user-email" class="mt-1 w-full pl-3 pr-3 py-2 border rounded-lg bg-slate-200 dark:bg-slate-700/50 dark:border-slate-600 cursor-not-allowed" disabled>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                 <button id="change-avatar-btn" class="w-full bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 font-bold py-2 px-4 rounded-lg transition-colors">Thay đổi Avatar</button>
+                 <button id="change-password-btn" class="w-full bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 font-bold py-2 px-4 rounded-lg transition-colors">Đổi mật khẩu</button>
+                 <input type="file" id="avatar-upload-input" class="hidden" accept="image/*">
+            </div>
+        </div>
+        <div class="text-center py-4 border-t border-slate-200 dark:border-slate-700">
+            <h4 class="text-sm font-bold text-slate-600 dark:text-slate-400 mb-3">ĐIỂM TƯƠNG TÁC</h4>
+            <div class="flex justify-around">
+                <div class="px-2">
+                    <p class="text-xl font-bold text-pink-500 dark:text-pink-400" id="modal-stats-week">0</p>
+                    <p class="text-xs text-slate-500">Tuần</p>
+                </div>
+                <div class="px-2">
+                    <p class="text-xl font-bold text-pink-500 dark:text-pink-400" id="modal-stats-month">0</p>
+                    <p class="text-xs text-slate-500">Tháng</p>
+                </div>
+                <div class="px-2">
+                    <p class="text-xl font-bold text-pink-500 dark:text-pink-400" id="modal-stats-total">0</p>
+                    <p class="text-xs text-slate-500">Tổng</p>
+                </div>
+            </div>
+        </div>
+        <div class="mt-6 text-right">
+            <button id="save-user-info-btn" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-6 rounded-lg transition-colors">Lưu thay đổi</button>
+        </div>
+    </div>
+</div>
+
+<div id="change-password-modal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-75 z-[60] flex justify-center items-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-xl w-full max-w-md p-6 md:p-8 relative">
+        <button id="close-password-modal-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            <i class="fas fa-times fa-lg"></i>
+        </button>
+        <h2 class="text-2xl font-bold text-center text-slate-900 dark:text-white mb-6">Đổi Mật Khẩu</h2>
+        <form id="change-password-form" class="space-y-4">
+            <div class="relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3"><i class="fas fa-lock text-slate-400"></i></span>
+                <input data-password-input type="password" name="new_password" placeholder="Mật khẩu mới" class="w-full pl-10 pr-10 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500" required>
+                <button type="button" data-toggle-password class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+            <div class="relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3"><i class="fas fa-lock text-slate-400"></i></span>
+                <input data-password-input type="password" name="confirm_new_password" placeholder="Nhập lại mật khẩu mới" class="w-full pl-10 pr-10 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500" required>
+                <button type="button" data-toggle-password class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+            <button type="submit" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Xác Nhận</button>
+        </form>
+    </div>
+</div>
+
+<div id="manage-story-modal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-75 z-50 flex justify-center items-start pt-10 px-4">
+    <div class="bg-white dark:bg-slate-800 rounded-lg shadow-xl w-full max-w-2xl p-6 md:p-8 relative flex flex-col">
+        <button id="close-manage-story-modal-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            <i class="fas fa-times fa-lg"></i>
+        </button>
+        <h2 id="manage-story-modal-title" class="text-2xl font-bold text-center text-slate-900 dark:text-white mb-6 flex-shrink-0">Quản lý truyện</h2>
+        
+        <div id="manage-story-selection" class="space-y-4">
+            <button id="add-new-story-option-btn" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-4 rounded-lg transition-colors text-lg">
+                <i class="fas fa-plus-circle mr-2"></i> Thêm truyện mới
+            </button>
+            <button id="update-story-option-btn" class="w-full bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200 font-bold py-3 px-4 rounded-lg transition-colors text-lg">
+                <i class="fas fa-edit mr-2"></i> Cập nhật truyện
+            </button>
+        </div>
+
+        <form id="add-story-form" class="hidden space-y-4 modal-scroll-content">
+            <div>
+                <label for="new-story-title" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Tên truyện</label>
+                <input type="text" id="new-story-title" name="title" class="mt-1 w-full pl-3 pr-4 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="Nhập tên truyện" required>
+            </div>
+            
+            <div>
+                <label for="new-story-author" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Tác giả</label>
+                <input type="text" id="new-story-author" name="author" class="mt-1 w-full pl-3 pr-4 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="Nhập tên tác giả" required>
+            </div>
+
+            <div>
+                <label for="new-story-synopsis" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Giới thiệu truyện</label>
+                <textarea id="new-story-synopsis" name="synopsis" class="mt-1 w-full pl-3 pr-4 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500 h-24 resize-y" placeholder="Nhập giới thiệu về truyện" required></textarea>
+            </div>
+
+            <div>
+                <label for="new-story-fee" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Số tiền cho mỗi Chapter (Coin)</label>
+                <input type="number" id="new-story-fee" name="chapter_fee" value="0" min="0" class="mt-1 w-full pl-3 pr-4 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="Nhập số Coin, ví dụ: 10">
+            </div>
+
+            <div>
+                <label for="new-story-full-fee" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Giá mua cả bộ (Coin)</label>
+                <input type="number" id="new-story-full-fee" name="full_purchase_fee" value="0" min="0" class="mt-1 w-full pl-3 pr-4 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="Nhập số Coin, ví dụ: 199">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Thể loại</label>
+                <div id="new-story-genre-container" class="mt-2 flex flex-wrap gap-2 items-center">
+                </div>
+            </div>
+
+            <div>
+                <label for="new-story-cover-image" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Hình ảnh bìa truyện</label>
+                <input type="file" id="new-story-cover-image" name="cover_image" class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-pink-50 file:text-pink-700 hover:file:bg-pink-100 dark:file:bg-slate-700 dark:file:text-slate-200 dark:hover:file:bg-slate-600 cursor-pointer" accept="image/*">
+                <img id="new-story-cover-preview" src="#" alt="Xem trước bìa" class="mt-2 hidden w-24 h-36 object-cover rounded-md border border-slate-300 dark:border-slate-600">
+            </div>
+            
+            <div>
+                <label for="new-story-status" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Trạng thái truyện</label>
+                <select id="new-story-status" name="status" class="mt-1 w-full pl-3 pr-4 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500">
+                    <option>Đang tiến hành</option>
+                    <option>Hoàn thành</option>
+                    <option>Tạm ngưng</option>
+                </select>
+            </div>
+            
+            <div>
+                <label for="new-story-views" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Lượt xem</label>
+                <input type="number" id="new-story-views" name="views" value="0" min="0" class="mt-1 w-full pl-3 pr-4 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="Nhập lượt xem ban đầu">
+            </div>
+
+            <div>
+                <label for="new-story-chapter-file" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Tệp Chapter 1 (Không bắt buộc)</label>
+                <input type="file" id="new-story-chapter-file" name="chapter_file" class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-pink-50 file:text-pink-700 hover:file:bg-pink-100 dark:file:bg-slate-700 dark:file:text-slate-200 dark:hover:file:bg-slate-600 cursor-pointer" accept=".txt,.doc,.docx">
+            </div>
+
+            <div class="flex-shrink-0 pt-4">
+                <button type="submit" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Thêm truyện</button>
+            </div>
+        </form>
+
+        <form id="update-story-form" class="hidden flex flex-col flex-grow">
+            <div class="relative flex-shrink-0 mb-4">
+                <input type="text" id="search-story-to-update" placeholder="Tìm kiếm truyện để cập nhật..." class="w-full bg-slate-100 dark:bg-slate-700 border-2 border-transparent focus:border-pink-500 rounded-full py-2 px-5 focus:outline-none transition dark:text-slate-200">
+                <div class="absolute inset-y-0 right-0 flex items-center pr-4"><i class="fas fa-search text-slate-400"></i></div>
+                <div id="update-story-search-results" class="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-800 rounded-lg shadow-xl overflow-hidden z-10 hidden"></div>
+            </div>
+
+            <div id="selected-story-details" class="hidden space-y-4 p-4 border border-slate-200 dark:border-slate-700 rounded-lg modal-scroll-content">
+                <div>
+                    <label for="update-story-title" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Tên truyện</label>
+                    <input type="text" id="update-story-title" name="title" class="mt-1 w-full pl-3 pr-4 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="Tên truyện">
+                </div>
+                
+                <div>
+                    <label for="update-story-author" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Tác giả</label>
+                    <input type="text" id="update-story-author" name="author" class="mt-1 w-full pl-3 pr-4 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="Tác giả">
+                </div>
+
+                <div>
+                    <label for="update-story-synopsis" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Giới thiệu truyện</label>
+                    <textarea id="update-story-synopsis" name="synopsis" class="mt-1 w-full pl-3 pr-4 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500 h-32 resize-y" placeholder="Giới thiệu về truyện"></textarea>
+                </div>
+
+                <div>
+                    <label for="update-story-fee" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Số tiền cho mỗi Chapter (Coin)</label>
+                    <input type="number" id="update-story-fee" name="chapter_fee" value="0" min="0" class="mt-1 w-full pl-3 pr-4 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500">
+                </div>
+
+                <div>
+                    <label for="update-story-full-fee" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Giá mua cả bộ (Coin)</label>
+                    <input type="number" id="update-story-full-fee" name="full_purchase_fee" value="0" min="0" class="mt-1 w-full pl-3 pr-4 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500">
+                </div>
+
+                <div>
+                    <label for="update-story-cover-image" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Hình ảnh bìa truyện hiện tại</label>
+                    <img id="update-story-cover-preview" src="#" alt="Bìa truyện" class="w-24 h-36 object-cover rounded-md border border-slate-300 dark:border-slate-600 mb-2">
+                    <input type="file" id="update-story-cover-image" name="cover_image" class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-pink-50 file:text-pink-700 hover:file:bg-pink-100 dark:file:bg-slate-700 dark:file:text-slate-200 dark:hover:file:bg-slate-600 cursor-pointer" accept="image/*">
+                </div>
+
+                <div>
+                    <label for="update-story-status" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Trạng thái truyện</label>
+                    <select id="update-story-status" name="status" class="mt-1 w-full pl-3 pr-4 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500">
+                        <option>Đang tiến hành</option>
+                        <option>Hoàn thành</option>
+                        <option>Tạm ngưng</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label for="update-story-views" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Lượt xem</label>
+                    <input type="number" id="update-story-views" name="views" value="0" min="0" class="mt-1 w-full pl-3 pr-4 py-2 border rounded-lg bg-slate-50 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500">
+                </div>
+
+                 <div class="flex-shrink-0 pt-4">
+                    <button type="button" id="add-chapter-btn-update-story" class="w-full mb-2 bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">
+                        <i class="fas fa-book-medical mr-2"></i> Thêm Chapter
+                    </button>
+                    <button type="submit" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Lưu cập nhật truyện</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="add-chapter-modal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-75 z-50 flex justify-center items-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-lg shadow-xl w-full max-w-md p-6 md:p-8 relative">
+        <button id="close-add-chapter-modal-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            <i class="fas fa-times fa-lg"></i>
+        </button>
+        <h2 class="text-2xl font-bold text-center text-slate-900 dark:text-white mb-6">Thêm Chapter</h2>
+        <form id="add-chapter-form" class="space-y-4">
+            <div>
+                <label for="chapter-file" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Thêm tệp Chapter (.txt,.docx)</label>
+                <input type="file" id="chapter-file" name="chapter_file" class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-pink-50 file:text-pink-700 hover:file:bg-pink-100 dark:file:bg-slate-700 dark:file:text-slate-200 dark:hover:file:bg-slate-600 cursor-pointer" accept=".txt,.doc,.docx">
+            </div>
+
+            <div class="my-3 text-center text-slate-500 dark:text-slate-400 font-semibold text-xs">HOẶC</div>
+
+            <div>
+                 <label for="chapter-folder-input" class="w-full text-center cursor-pointer bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg transition-colors block">
+                    <i class="fas fa-folder-plus mr-2"></i> Thêm từ Folder
+                </label>
+                <input type="file" id="chapter-folder-input" class="hidden" webkitdirectory directory multiple>
+            </div>
+
+            <div class="pt-3">
+                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Cài đặt Chapter</label>
+                <div class="mt-2 flex items-center justify-between bg-slate-100 dark:bg-slate-700 p-3 rounded-lg">
+                    <span class="font-semibold text-slate-800 dark:text-slate-200">Thu phí Chapter này</span>
+                    <label for="is-premium-toggle" class="inline-flex relative items-center cursor-pointer">
+                        <input type="checkbox" id="is-premium-toggle" name="is_premium" class="sr-only peer">
+                        <div class="w-11 h-6 bg-slate-300 dark:bg-slate-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-pink-500"></div>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Thêm Chapter</button>
+        </form>
+    </div>
+</div>
+
+<div id="recharge-modal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-60 backdrop-blur-sm z-[90] flex justify-center items-center p-4 transition-opacity duration-300">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl w-full max-w-6xl h-[90vh] flex overflow-hidden relative"> <button id="toggle-sidebar-btn" class="hidden md:hidden absolute top-3 left-3 w-10 h-10 bg-slate-100 dark:bg-slate-700/80 backdrop-blur-sm text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-full z-20 items-center justify-center">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <aside class="w-full md:w-1/4 min-w-[250px] bg-slate-50 dark:bg-slate-800/50 border-r border-slate-200 dark:border-slate-700 flex-col transition-all duration-300 flex" id="recharge-sidebar">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-700 text-center">
+                <img id="recharge-profile-avatar" src="/images/default_avt.png" alt="Avatar" class="w-20 h-20 rounded-full object-cover mx-auto mb-3 border-4 border-slate-200 dark:border-slate-600">
+                <h3 id="recharge-profile-name" class="font-bold text-lg text-slate-900 dark:text-white">User Name</h3>
+                <div class="mt-1 font-semibold text-amber-500 flex items-center justify-center gap-2">
+                    <i class="fas fa-coins"></i>
+                    <span id="recharge-profile-coins">0</span>
+                    <span>Coin</span>
+                </div>
+            </div>
+            <nav id="recharge-nav" class="flex-grow p-3 space-y-2">
+                <button id="nav-recharge-coin" data-content="content-recharge-options" class="recharge-nav-item w-full flex justify-between items-center text-left">
+                    <span><i class="fas fa-wallet fa-fw mr-3 text-sky-500"></i>Nạp Coin</span>
+                    <i class="fas fa-chevron-down transition-transform duration-200"></i>
+                </button>
+                <div id="recharge-submenu" class="pl-6 space-y-1 hidden">
+                    <a href="#" data-content="content-bank-transfer" class="recharge-nav-item recharge-submenu-item w-full block"><i class="fas fa-university fa-fw mr-3 text-slate-400"></i>Chuyển khoản</a>
+                    <a href="#" data-content="content-scratch-card" class="recharge-nav-item recharge-submenu-item w-full block"><i class="fas fa-sd-card fa-fw mr-3 text-slate-400"></i>Thẻ cào</a>
+                    <a href="#" data-content="content-paypal" class="recharge-nav-item recharge-submenu-item w-full block"><i class="fab fa-paypal fa-fw mr-3 text-slate-400"></i>Paypal</a>
+                </div>
+                <a href="#" id="nav-payment-history" data-content="content-history" class="recharge-nav-item w-full block">
+                    <i class="fas fa-history fa-fw mr-3 text-purple-500"></i>Lịch sử thanh toán
+                </a>
+                <a href="#" id="nav-purchased-stories" data-content="content-purchased" class="recharge-nav-item w-full block">
+                    <i class="fas fa-book-reader fa-fw mr-3 text-green-500"></i>Truyện đã mua
+                </a>
+            </nav>
+            <div class="p-4 border-t border-slate-200 dark:border-slate-700">
+                 <button id="close-recharge-modal-btn" class="w-full bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 font-bold py-2 px-4 rounded-lg transition-colors">
+                    Đóng
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 p-6 overflow-y-auto">
+            <div id="content-recharge-options" class="recharge-content-panel">
+                 <h2 class="text-2xl font-bold mb-4">Chọn phương thức nạp Coin</h2>
+                 <p class="text-slate-600 dark:text-slate-400">Vui lòng chọn một trong các phương thức nạp tiền từ menu bên trái.</p>
+            </div>
+            
+              <div id="content-bank-transfer" class="recharge-content-panel hidden">
+                <div id="bank-transfer-loading" class="text-center p-10">
+                    <i class="fas fa-spinner fa-spin text-4xl text-pink-500"></i>
+                    <p class="mt-4 font-semibold">Đang tạo thông tin giao dịch...</p>
+                </div>
+
+                <div id="bank-transfer-content" class="hidden grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="text-center p-4 bg-slate-100 dark:bg-slate-700/50 rounded-lg">
+                        <h3 class="font-bold text-lg mb-2">Quét mã VietQR để thanh toán</h3>
+                        <img id="qr-code-image" src="" alt="VietQR Code" class="w-64 h-64 mx-auto border-4 border-white dark:border-slate-600 rounded-lg shadow-lg">
+                        <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">
+                            Sử dụng ứng dụng ngân hàng của bạn để quét mã.
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <div id="transfer-timer" class="text-center font-bold text-2xl text-red-500 bg-red-100 dark:bg-red-900/50 py-2 rounded-lg">
+                            --:--
+                        </div>
+                        <div class="p-4 border border-slate-200 dark:border-slate-700 rounded-lg">
+                            <h4 class="font-semibold text-slate-800 dark:text-slate-200 mb-2">Hoặc chuyển khoản thủ công:</h4>
+                            <div class="space-y-2 text-sm">
+                                <p><strong>Ngân hàng:</strong> <span id="bank-name"></span></p>
+                                <p><strong>Số tài khoản:</strong> <span id="account-number" class="font-mono"></span></p>
+                                <p><strong>Chủ tài khoản:</strong> <span id="account-name"></span></p>
+                                <div class="pt-2 mt-2 border-t border-slate-200 dark:border-slate-700">
+                                    <p><strong>Nội dung chuyển khoản (bắt buộc):</strong></p>
+                                    <p id="transaction-code" class="font-mono text-lg font-bold text-pink-600 dark:text-pink-400 bg-slate-100 dark:bg-slate-900 p-2 rounded text-center"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="transfer-status" class="text-center font-semibold text-blue-600 dark:text-blue-400 p-3 rounded-lg bg-blue-50 dark:bg-blue-900/50">
+                            Đang chờ thanh toán...
+                        </div>
+                    </div>
+                </div>
+
+                <div id="bank-transfer-expired" class="hidden text-center p-10">
+                    <i class="fas fa-exclamation-triangle text-4xl text-yellow-500"></i>
+                    <p class="mt-4 font-semibold">Giao dịch đã hết hạn.</p>
+                    <p class="text-slate-500 dark:text-slate-400">Vui lòng tạo lại giao dịch mới.</p>
+                    <button id="regenerate-qr-btn" class="mt-4 bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">
+                        Tạo lại giao dịch
+                    </button>
+                </div>
+
+            </div>
+             <div id="content-scratch-card" class="recharge-content-panel hidden">
+                 <h2 class="text-2xl font-bold mb-4">Nạp qua Thẻ cào Điện thoại</h2>
+                 <p class="text-slate-600 dark:text-slate-400">Nội dung hướng dẫn nạp bằng thẻ cào sẽ được hiển thị ở đây.</p>
+             </div>
+             <div id="content-paypal" class="recharge-content-panel hidden">
+                 <h2 class="text-2xl font-bold mb-4">Nạp qua Paypal</h2>
+                 <p class="text-slate-600 dark:text-slate-400">Nội dung hướng dẫn nạp bằng Paypal sẽ được hiển thị ở đây.</p>
+             </div>
+             <div id="content-history" class="recharge-content-panel hidden">
+                 <h2 class="text-2xl font-bold mb-6">Lịch sử thanh toán</h2>
+                 <div class="overflow-x-auto">
+                     <table class="w-full text-sm text-left text-slate-500 dark:text-slate-400">
+                         <thead class="text-xs text-slate-700 uppercase bg-slate-50 dark:bg-slate-700 dark:text-slate-300">
+                             <tr>
+                                 <th scope="col" class="px-6 py-3 rounded-l-lg">STT</th>
+                                 <th scope="col" class="px-6 py-3">Cách thức</th>
+                                 <th scope="col" class="px-6 py-3">Số tiền</th>
+                                 <th scope="col" class="px-6 py-3">Ngày tháng</th>
+                                 <th scope="col" class="px-6 py-3 rounded-r-lg">Trạng thái</th>
+                             </tr>
+                         </thead>
+                         <tbody id="payment-history-table-body">
+                            <tr><td colspan="5" class="text-center p-6">Đang tải dữ liệu...</td></tr>
+                         </tbody>
+                     </table>
+                 </div>
+                  <div id="history-pagination-controls" class="flex justify-center items-center mt-6 space-x-2"></div>
+             </div>
+             <div id="content-purchased" class="recharge-content-panel hidden">
+                 <h2 class="text-2xl font-bold mb-6">Truyện đã mua</h2>
+                  <div id="purchased-stories-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      <p class="col-span-full text-center p-6">Đang tải dữ liệu...</p>
+                 </div>
+             </div>
+        </main>
+    </div>
+</div>
+
+<div id="alert-modal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-60 backdrop-blur-sm z-[100] flex justify-center items-center p-4 transition-opacity duration-300">
+    <div id="alert-box" class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl w-full max-w-sm p-6 text-center transform transition-all duration-300 scale-95">
+        <div id="alert-icon-container" class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 dark:bg-green-900/50 mb-4"></div>
+        <h3 id="alert-title" class="text-xl font-bold leading-6 text-slate-900 dark:text-white">Thành công!</h3>
+        <div class="mt-2 px-2">
+            <p id="alert-message" class="text-sm text-slate-600 dark:text-slate-300">Hành động của bạn đã được thực hiện thành công.</p>
+        </div>
+        <div class="mt-6">
+            <button id="alert-close-btn" type="button" class="inline-flex justify-center w-full rounded-full border border-transparent shadow-sm px-6 py-2.5 bg-pink-500 text-base font-bold text-white hover:bg-pink-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500 dark:focus:ring-offset-slate-800 sm:text-sm transition-transform hover:scale-105">
+                Đã hiểu
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="genre-search-modal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-60 backdrop-blur-sm z-[90] flex justify-center items-center p-4 transition-opacity duration-300">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl w-full h-full max-w-6xl max-h-[90vh] flex flex-col">
+        <div class="p-4 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center flex-shrink-0">
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">
+                <i class="fas fa-swatchbook text-purple-500 mr-2"></i> Lọc truyện theo thể loại
+            </h2>
+            <button id="genre-modal-close-btn" class="text-2xl text-slate-500 hover:text-pink-500">&times;</button>
+        </div>
+        <div class="flex-grow flex flex-col md:flex-row overflow-hidden">
+            <div class="w-full md:w-1/3 lg:w-1/4 p-4 border-r border-slate-200 dark:border-slate-700 flex flex-col overflow-y-auto">
+                <div class="relative mb-4">
+                    <input id="genre-filter-input" type="text" placeholder="Tìm thể loại..." class="w-full bg-slate-100 dark:bg-slate-700 rounded-full py-2 px-5 focus:outline-none focus:ring-2 focus:ring-pink-500">
+                    <i class="fas fa-search absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                </div>
+                <div id="genre-list-container" class="flex-grow grid grid-cols-3 gap-2"></div>
+                <div class="mt-4">
+                    <button id="genre-search-submit-btn" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-2.5 px-4 rounded-lg transition-colors">
+                        Tìm kiếm
+                    </button>
+                </div>
+            </div>
+            <div id="genre-search-results-container" class="w-full md:w-2/3 lg:w-3/4 p-4 overflow-y-auto">
+                <p class="text-center text-slate-500">Hãy chọn thể loại và nhấn tìm kiếm để xem kết quả.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="favorites-modal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-60 backdrop-blur-sm z-[90] flex justify-center items-center p-4 transition-opacity duration-300">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl w-full max-w-4xl h-[85vh] flex flex-col">
+        <div class="p-4 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center flex-shrink-0">
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">
+                <i class="fas fa-heart text-pink-500 mr-2"></i> Truyện Yêu Thích
+            </h2>
+            <button id="favorites-modal-close-btn" class="text-2xl text-slate-500 hover:text-pink-500">&times;</button>
+        </div>
+        <div id="favorites-list-container" class="p-4 md:p-6 overflow-y-auto">
+            <p class="text-center text-slate-500">Đang tải...</p>
+        </div>
+    </div>
+</div>
+
+<div id="history-modal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-60 backdrop-blur-sm z-[90] flex justify-center items-center p-4 transition-opacity duration-300">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl w-full max-w-4xl h-[85vh] flex flex-col">
+        <div class="p-4 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center flex-shrink-0">
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">
+                <i class="fas fa-history text-blue-500 mr-2"></i> Lịch Sử Đọc
+            </h2>
+            <button id="history-modal-close-btn" class="text-2xl text-slate-500 hover:text-pink-500">&times;</button>
+        </div>
+        <div id="history-list-container" class="p-4 md:p-6 overflow-y-auto">
+            <p class="text-center text-slate-500">Đang tải...</p>
+        </div>
+    </div>
+</div>
+
+<div id="purchase-confirm-modal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-70 backdrop-blur-sm z-[95] flex justify-center items-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-xl w-full max-w-sm p-6 text-center">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Xác nhận giao dịch</h3>
+        <p id="purchase-confirm-message" class="my-3 text-slate-600 dark:text-slate-300">
+            Bạn có chắc chắn muốn mua chương này không?
+        </p>
+        <div class="flex justify-center gap-4 mt-5">
+            <button id="purchase-cancel-btn" class="py-2 px-6 rounded-lg bg-slate-200 dark:bg-slate-600 hover:bg-slate-300 dark:hover:bg-slate-500 font-semibold">
+                Từ chối
+            </button>
+            <button id="purchase-confirm-btn" class="py-2 px-8 rounded-lg bg-pink-500 hover:bg-pink-600 text-white font-bold">
+                Mua
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="user-info-popup" class="hidden absolute z-[101] w-64 bg-white dark:bg-slate-800 rounded-lg shadow-xl p-4 transition-opacity duration-200">
+    <div class="flex items-center gap-3">
+        <img id="popup-user-avatar" src="" alt="Avatar" class="w-12 h-12 rounded-full object-cover">
+        <div class="overflow-hidden">
+            <p id="popup-user-name" class="font-bold text-slate-800 dark:text-white truncate">User Name</p>
+            <p id="popup-user-level" class="text-sm text-slate-500 dark:text-slate-400">Level 1</p>
+            <p id="popup-user-role" class="text-xs font-semibold text-teal-500 uppercase mt-1"></p>
+        </div>
+    </div>
+    <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 text-center">
+        <p class="text-xs text-slate-500 dark:text-slate-400">Tương tác tổng</p>
+        <p id="popup-user-points" class="font-bold text-lg text-pink-500">0</p>
+    </div>
+</div>
+
+<div id="global-chat-container">
+    <button id="chat-bubble-btn" class="fixed bottom-2 left-5 z-50 w-14 h-14 bg-pink-500 hover:bg-pink-600 text-white rounded-full shadow-lg flex items-center justify-center text-2xl transition-transform hover:scale-110">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <div id="chat-box" class="hidden fixed bottom-14 left-5 z-[60] w-full max-w-sm h-[60vh] bg-white dark:bg-slate-800 rounded-xl shadow-2xl flex flex-col border border-slate-200 dark:border-slate-700">
+        <div class="p-3 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center flex-shrink-0">
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Trò chuyện</h3>
+            <button id="close-chat-box-btn" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                <i class="fas fa-times fa-lg"></i>
+            </button>
+        </div>
+        <div id="chat-messages" class="flex-grow p-3 overflow-y-auto space-y-4">
+            <p class="text-center text-slate-400 text-sm">Chào mừng đến với kênh chat chung!</p>
+        </div>
+        <div class="p-3 border-t border-slate-200 dark:border-slate-700 flex-shrink-0">
+            <div class="relative">
+                <input type="text" id="chat-input" placeholder="Nhập tin nhắn..." class="w-full pl-4 pr-10 py-2 border rounded-full bg-slate-100 dark:bg-slate-700 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-pink-500">
+                <button id="send-chat-btn" class="absolute inset-y-0 right-0 flex items-center justify-center w-10 text-pink-500 hover:text-pink-600">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
